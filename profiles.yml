@@ -1,0 +1,7 @@
+registration_pacing:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: registration_pacing.duckdb
+      threads: 4

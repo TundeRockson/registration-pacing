@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_events__events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+  - name: stg_events__registrations
+    columns:
+      - name: registration_id
+        tests: [unique, not_null]
+      - name: event_id
+        tests:
+          - relationships:
+              arguments: {to: ref('stg_events__events'), field: event_id}
+  - name: stg_events__attendees
+    columns:
+      - name: attendee_id
+        tests: [unique, not_null]
+  - name: int_event_days
+    description: Every day each event was on sale.
+    tests:
+      - unique_combination:
+          arguments: {columns: ['event_id', 'calendar_date']}
+  - name: int_registration_movements
+    description: Each registration's effect on the paid count and revenue, on the day it happened.
+  - name: event_pacing_daily
+    description: Running paid registrants and revenue for every event, every day it was on sale.
+    tests:
+      - unique_combination:
+          arguments: {columns: ['event_id', 'calendar_date']}
+    columns:
+      - name: net_paid_registrants
+        tests:
+          - not_null
+  - name: event_pace_projection
+    description: >
+      Projected final paid count for each event at each weekly snapshot, from the pacing curve of
+      recent comparable editions that had finished before it went on sale.
+    tests:
+      - unique_combination:
+          arguments: {columns: ['event_id', 'calendar_date']}
+  - name: event_pace_summary
+    description: Where each event still on sale stands today, against its target and its last edition.
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: pace_status
+        tests:
+          - accepted_values:
+              arguments: {values: ['On pace', 'Close', 'Behind', 'Not enough history']}
+  - name: pacing_backtest_accuracy
+    description: Median and mean absolute percentage error of the projection by weeks out, on past editions.
+  - name: returning_attendees_missing
+    description: People who paid for the last edition of a series but haven't registered for the one on sale now.
+    tests:
+      - unique_combination:
+          arguments: {columns: ['event_id', 'attendee_id']}
+  - name: event_pace_by_ticket_type
+    description: Paid registrants by ticket type for each event on sale, against its last edition at the same day out.
+    tests:
+      - unique_combination:
+          arguments: {columns: ['event_id', 'ticket_type']}

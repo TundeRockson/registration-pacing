@@ -1,0 +1,4 @@
+dbt-duckdb>=1.9,<2.0
+numpy>=1.26
+pandas>=2.1
+pyarrow>=15
