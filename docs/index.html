@@ -118,9 +118,19 @@ tr.total td { font-weight: 600; }
 td.group { color: var(--muted); }
 .gapbar { display: inline-flex; align-items: center; gap: 8px; justify-content: center; }
 .gapbar i { display: inline-block; height: 12px; border-radius: 2px; }
+.kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi .label { color: var(--muted); font-size: 12px; font-weight: 500; }
+.kpi .value { font-size: 28px; font-weight: 600; letter-spacing: -0.4px; line-height: 1.2; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.kpi .note { color: var(--muted); font-size: 12px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin-top: 6px; }
+.badge svg { width: 13px; height: 13px; }
+.badge.good { color: var(--teal-text); background: rgba(63, 191, 173, 0.16); }
+.badge.warn { color: var(--gray); background: rgba(138, 143, 152, 0.18); }
+.badge.bad { color: #c0392b; background: rgba(192, 57, 43, 0.12); }
+.scroll { max-height: 360px; overflow: auto; }
 footer { margin-top: 18px; color: var(--muted); font-size: 12px; }
 footer a { color: inherit; }
-@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -128,7 +138,7 @@ footer a { color: inherit; }
   <div class="dash-head">
     <div>
       <h1>Registration Pace Dashboard</h1>
-      <p>Registration and revenue pace for the Meridian Trade Council's events (fictional, synthetic data), compared against targets and the last edition by weeks out.</p>
+      <p>Registration and revenue pace for Company A's events (placeholder names, synthetic data), compared against targets and the last edition by weeks out.</p>
     </div>
     <div class="updated" id="updated"></div>
   </div>
@@ -174,6 +184,14 @@ footer a { color: inherit; }
       </div></div>
     </section>
 
+
+    <section class="kpis" aria-label="Headline numbers">
+      <div class="tile kpi"><div class="label">Paid vs. Last Edition</div><div class="value" id="k-ly"></div><div class="note" id="k-ly-note"></div></div>
+      <div class="tile kpi"><div class="label">Projected Final</div><div class="value" id="k-proj"></div><div class="note" id="k-proj-note"></div><div id="k-status"></div></div>
+      <div class="tile kpi"><div class="label">Paid in the Last 7 Days</div><div class="value" id="k-7"></div><div class="note">new payments, before cancellations</div></div>
+      <div class="tile kpi"><div class="label">Revenue vs. Last Edition</div><div class="value" id="k-rev"></div><div class="note" id="k-rev-note"></div></div>
+    </section>
+
     <section class="tile full">
       <h2>Event Weeks Out</h2>
       <div class="legend">
@@ -187,12 +205,6 @@ footer a { color: inherit; }
     </section>
 
     <section class="tile">
-      <h2>Who Is Missing</h2>
-      <p class="subtitle" id="missing-sub"></p>
-      <div class="tbl-wrap"><table id="t-missing"></table></div>
-    </section>
-
-    <section class="tile">
       <h2>Paid Registrants vs. Last Year</h2>
       <div id="c-lastyear" class="chart"></div>
       <div class="legend">
@@ -200,6 +212,24 @@ footer a { color: inherit; }
         <span style="color:var(--gray)">&#9632;</span> Behind last year &nbsp;&nbsp;
         <span style="color:var(--orange)">&#9632;</span> Current week
       </div>
+    </section>
+
+    <section class="tile">
+      <h2>Pace by Ticket Type</h2>
+      <p class="subtitle">Paid registrants against the last edition at the same day out</p>
+      <div class="tbl-wrap"><table id="t-tickets"></table></div>
+    </section>
+
+    <section class="tile">
+      <h2>Who Is Missing</h2>
+      <p class="subtitle" id="missing-sub"></p>
+      <div class="tbl-wrap"><table id="t-missing"></table></div>
+    </section>
+
+    <section class="tile">
+      <h2>Not Yet Registered</h2>
+      <p class="subtitle" id="notyet-sub"></p>
+      <div class="tbl-wrap scroll"><table id="t-notyet"></table></div>
     </section>
 
     <section class="tile full">
@@ -218,9 +248,16 @@ footer a { color: inherit; }
       <div class="tbl-wrap"><table id="t-revenue"></table></div>
     </section>
 
-    <section class="tile full">
+
+    <section class="tile">
       <h2>Pace Breakdown</h2>
-      <div class="tbl-wrap" style="max-height:420px;overflow:auto"><table id="t-pace"></table></div>
+      <div class="tbl-wrap" style="max-height:330px;overflow:auto"><table id="t-pace"></table></div>
+    </section>
+
+    <section class="tile">
+      <h2>How Far Off the Projection Has Been</h2>
+      <p class="subtitle">Median error of the projected final count on past editions, by weeks out. The bump around 9 to 11 weeks out is the early-bird deadline, which moves from year to year.</p>
+      <div id="c-accuracy" class="chart"></div>
     </section>
 
     <section class="tile full">
@@ -229,11 +266,6 @@ footer a { color: inherit; }
       <div class="tbl-wrap"><table id="t-attendance"></table></div>
     </section>
 
-    <section class="tile full">
-      <h2>How Far Off the Projection Has Been</h2>
-      <p class="subtitle">Median error of the projected final count on past editions, by weeks out. The orange line is where this event is now.</p>
-      <div id="c-accuracy" class="chart"></div>
-    </section>
   </div>
 
   <footer>
@@ -277,6 +309,55 @@ function banner(ev) {
   document.getElementById("b-weeks").textContent = ev.weeks_out;
   document.getElementById("b-rev").textContent = usd.format(ev.net_revenue);
   document.getElementById("b-per").textContent = `${usd.format(ev.net_revenue / ev.net_paid_registrants)} per paid attendee`;
+}
+
+const icons = {
+  good: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  bad: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v8M4.5 8L8 11.5 11.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const statusClass = { "On pace": "good", "Close": "warn", "Behind": "bad" };
+
+function kpis(ev, year) {
+  const d = ev.change_vs_last_edition;
+  const ly = document.getElementById("k-ly");
+  ly.textContent = signed(d); ly.className = "value " + (d >= 0 ? "pos" : "neg");
+  document.getElementById("k-ly-note").textContent =
+    `${n0.format(ev.net_paid_registrants)} now vs. ${n0.format(ev.last_edition_paid)} in ${year - 1} at the same point (${d >= 0 ? "+" : "-"}${Math.abs(ev.pct_change_vs_last_edition * 100).toFixed(1)}%)`;
+  document.getElementById("k-proj").textContent = ev.projected_final == null ? "n/a" : n0.format(ev.projected_final);
+  document.getElementById("k-proj-note").textContent = ev.projected_final == null ? "" :
+    `range ${n0.format(ev.projected_final_low)} to ${n0.format(ev.projected_final_high)}, target ${n0.format(ev.attendance_target)}`;
+  const cls = statusClass[ev.pace_status];
+  document.getElementById("k-status").innerHTML = cls ? `<span class="badge ${cls}">${icons[cls]}${ev.pace_status}</span>` : "";
+  document.getElementById("k-7").textContent = n0.format(ev.new_paid_last_7_days);
+  const rd = ev.net_revenue - ev.last_edition_revenue;
+  const rv = document.getElementById("k-rev");
+  rv.textContent = signedUsd(rd); rv.className = "value " + (rd >= 0 ? "pos" : "neg");
+  document.getElementById("k-rev-note").textContent = `${usd.format(ev.net_revenue)} now vs. ${usd.format(ev.last_edition_revenue)} in ${year - 1}`;
+}
+
+function tickets(ev, year) {
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  let html = `<thead><tr><th>Ticket Type</th><th class="r">${year - 1}</th><th class="r">${year}</th><th class="r">Difference</th><th class="r">Share</th></tr></thead><tbody>`;
+  ev.tickets.forEach(t => {
+    const d = t.change_vs_last_edition;
+    html += `<tr><td>${esc(cap(t.ticket_type))}</td><td class="r">${n0.format(t.last_edition_paid)}</td><td class="r">${n0.format(t.paid_registrants)}</td>
+      <td class="r ${d > 0 ? "pos" : d < 0 ? "neg" : ""}">${d === 0 ? "0" : signed(d)}</td><td class="r">${pct(t.share_of_paid)}</td></tr>`;
+  });
+  const d = ev.change_vs_last_edition;
+  html += `<tr class="total"><td>Total</td><td class="r">${n0.format(ev.last_edition_paid)}</td><td class="r">${n0.format(ev.net_paid_registrants)}</td>
+    <td class="r ${d > 0 ? "pos" : d < 0 ? "neg" : ""}">${signed(d)}</td><td class="r">100%</td></tr></tbody>`;
+  document.getElementById("t-tickets").innerHTML = html;
+}
+
+function notYet(ev, year) {
+  document.getElementById("notyet-sub").textContent =
+    `${n0.format(ev.missing_count)} people paid for ${year - 1} but haven't registered for ${year}. Longest-standing attendees first; showing ${ev.missing.length}.`;
+  let html = `<thead><tr><th>Attendee</th><th>Organization</th><th class="r">Editions Attended</th><th class="r">Last Attended</th></tr></thead><tbody>`;
+  ev.missing.forEach(m => {
+    html += `<tr><td>${esc(m.name)}</td><td>${esc(m.organization)}</td><td class="r">${m.editions_attended}</td><td class="r">${m.last_attended_year}</td></tr>`;
+  });
+  document.getElementById("t-notyet").innerHTML = html + "</tbody>";
 }
 
 function weeksOut(ev) {
@@ -429,7 +510,10 @@ function paceTable(ev) {
       <td class="c">${pct(w.typical_share_of_final)}</td><td class="c">${w.target_to_date == null ? "" : n0.format(w.target_to_date)}</td>
       <td class="c">${w.paid_to_date == null ? "" : n0.format(w.paid_to_date)}</td><td class="c">${pct(w.pace_vs_target)}</td></tr>`;
   });
-  document.getElementById("t-pace").innerHTML = html + "</tbody>";
+  const table = document.getElementById("t-pace");
+  table.innerHTML = html + "</tbody>";
+  const current = table.querySelector("tr.current");
+  if (current) table.parentElement.scrollTop = Math.max(0, current.offsetTop - 120);
 }
 
 function attendance(data) {
@@ -449,17 +533,22 @@ function attendance(data) {
 }
 
 function accuracy(ev) {
+  const rows = ev.accuracy.filter(a => a.weeks_out <= 24);
   embed("#c-accuracy", {
-    width: "container", height: 200,
+    width: "container", height: 260,
     layer: [
-      { data: { values: ev.accuracy.filter(a => a.weeks_out <= 24).map(a => ({ ...a, week: String(a.weeks_out) })) },
-        mark: { type: "bar", color: css("--gray"), opacity: 0.55, cornerRadiusTopLeft: 2, cornerRadiusTopRight: 2 },
-        encoding: { x: { field: "week", type: "ordinal", scale: { domain: Array.from({ length: 25 }, (_, i) => String(24 - i)) }, axis: { title: "Weeks Out", labelAngle: 0, ticks: false } },
+      { data: { values: rows },
+        mark: { type: "line", color: css("--text"), strokeWidth: 2, point: { filled: true, size: 26, color: css("--text") } },
+        encoding: { x: { field: "weeks_out", type: "quantitative", scale: { domain: [24, 0] }, axis: { title: "Weeks Out", values: [24, 20, 16, 12, 8, 4, 0], grid: false } },
                     y: { field: "error", type: "quantitative", axis: { title: "Median error", format: ".0%", grid: true, tickCount: 4 } },
                     tooltip: [{ field: "weeks_out", title: "Weeks Out" }, { field: "error", title: "Median error", format: ".1%" },
                               { field: "within", title: "Final inside range", format: ".0%" }, { field: "editions_scored", title: "Editions scored" }] } },
-      { data: { values: [{ week: String(ev.weeks_out) }] }, mark: { type: "rule", color: css("--orange"), strokeWidth: 2 },
-        encoding: { x: { field: "week", type: "ordinal" } } }
+      { data: { values: [{ w: ev.weeks_out, label: "This event now" }] },
+        layer: [
+          { mark: { type: "rule", color: css("--orange"), strokeWidth: 2 }, encoding: { x: { field: "w", type: "quantitative" } } },
+          { mark: { type: "text", color: css("--orange"), align: "left", dx: 5, baseline: "top", fontWeight: 600, fontSize: 11 },
+            encoding: { x: { field: "w", type: "quantitative" }, y: { value: 4 }, text: { field: "label" } } }
+        ] }
     ]
   });
 }
@@ -477,7 +566,7 @@ fetch("data.json").then(r => r.json()).then(data => {
     const ev = data.events[Number(select.value)];
     try { localStorage.setItem("pace-event", ev.event_name); } catch (e) {}
     const year = Number(ev.event_name.slice(-4));
-    banner(ev); weeksOut(ev); missing(ev, year); lastYear(ev); daily(ev); paceTable(ev); accuracy(ev);
+    banner(ev); kpis(ev, year); weeksOut(ev); lastYear(ev); tickets(ev, year); missing(ev, year); notYet(ev, year); daily(ev); paceTable(ev); accuracy(ev);
   };
   revenue(data); attendance(data);
   select.addEventListener("change", draw);

@@ -13,8 +13,7 @@ model_fields as (
         attendee_id,
 
         -- strings
-        first_name,
-        last_name,
+        attendee_name,
         organization,
         region
 

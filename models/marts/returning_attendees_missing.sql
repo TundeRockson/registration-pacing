@@ -86,8 +86,7 @@ final as (
         missing.event_id,
         missing.event_name,
         missing.attendee_id,
-        attendees.first_name,
-        attendees.last_name,
+        attendees.attendee_name,
         attendees.organization,
         editions_attended.editions_attended,
         editions_attended.last_attended_year

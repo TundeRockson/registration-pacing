@@ -1,4 +1,4 @@
-"""Generate synthetic event registrations for the Meridian Trade Council, a fictional association.
+"""Generate synthetic event registrations for Company A, a placeholder professional association.
 
 Three event series run every year: the Annual Congress in April, a Leadership Summit in
 February and a Fall Forum in October. Each event opens registration about six months out.
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SEED = 20270102
+SEED = 20270105
 AS_OF = date(2026, 12, 28)
 OUT = Path(__file__).resolve().parents[1] / "data" / "raw"
 rng = np.random.default_rng(SEED)
@@ -76,14 +76,7 @@ def registration_days(event, n):
     return np.clip(np.round(days), 0, opens_out).astype(int)
 
 
-FIRST = ["Ada", "Ben", "Carla", "Dev", "Elena", "Femi", "Grace", "Hiro", "Ines", "Jamal", "Kofi",
-         "Lena", "Mateo", "Nadia", "Omar", "Priya", "Quinn", "Rosa", "Sami", "Tara", "Uche", "Vera"]
-LAST = ["Abara", "Brooks", "Castillo", "Dang", "Eriksen", "Fofana", "Gupta", "Hale", "Ibe", "Jensen",
-        "Kim", "Lopez", "Mensah", "Novak", "Okafor", "Patel", "Reyes", "Sato", "Tran", "Usman", "Wu"]
-WORDS = ["Harbor", "Summit", "Keystone", "Bluewater", "Granite", "Northline", "Cedar", "Ironwood",
-         "Lakeside", "Redfield", "Silverton", "Westbrook", "Crescent", "Pinecrest", "Riverbend", "Oakmont"]
-ORGS = [f"{a} {b} {c}" for a in WORDS for b in WORDS if a != b
-        for c in ["Group", "Partners", "Institute", "Labs", "Works", "Advisory", "Collective", "Associates"]]
+ORGS = [f"Organization {i:04d}" for i in range(1, 1921)]
 REGIONS = ["Americas", "Europe", "Asia Pacific", "Middle East and Africa"]
 # each organization sits in one region; a separate generator keeps the main draws unchanged
 _region_rng = np.random.default_rng(SEED + 7)
@@ -111,7 +104,7 @@ def main():
     def new_attendee():
         aid = f"P{len(attendees) + 1:06d}"
         org = pick_org(int(rng.integers(0, len(ORGS))))
-        attendees.append(dict(attendee_id=aid, first_name=rng.choice(FIRST), last_name=rng.choice(LAST),
+        attendees.append(dict(attendee_id=aid, attendee_name=f"Attendee {aid[1:]}",
                               organization=org, region=ORG_REGION[org]))
         return aid
 

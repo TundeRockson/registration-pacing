@@ -8,7 +8,7 @@ final count with a range, backtested on past editions so you know how far to tru
 
 [![Registration pace dashboard](docs/dashboard.png)](https://tunderockson.github.io/registration-pacing-dbt/)
 
-The data is synthetic. It describes three yearly events run by the Meridian Trade Council, a made-up
+The data is synthetic. It describes three yearly events run by Company A, a placeholder
 professional association, from 2018 to 2027. A seeded script creates the registrations, so anyone
 can rebuild every number here. This is a rebuild of the kind of work I do for a living, written from
 scratch for this repo.
@@ -71,7 +71,7 @@ edition, and the projected range for the weeks still ahead.
 
 **attendee_mix_vs_last_edition** splits this edition and last at the same day out by region and by
 whether the person, or only their organization, has come before. It shows where a gap comes from:
-the Leadership Summit's shortfall this year is almost all returning attendees who haven't come back.
+the Leadership Summit's shortfall this year comes from fewer first-time organizations, not from regulars staying away.
 
 **event_revenue_vs_budget**, **event_pace_by_ticket_type** and **returning_attendees_missing** cover
 revenue against budget, the ticket mix, and the named list of last year's attendees who haven't
@@ -83,9 +83,9 @@ On past editions it never saw finish, the median error of the projected final:
 
 | Weeks out | 20 | 16 | 12 | 8 | 4 | 1 |
 |---|---|---|---|---|---|---|
-| Median error | 14% | 9% | 14% | 7% | 9% | 4% |
+| Median error | 20% | 9% | 6% | 7% | 6% | 3% |
 
-The bump around 9 to 12 weeks out is the early-bird deadline: one edition's deadline falls a week
+The bump around 9 to 11 weeks out is the early-bird deadline: one edition's deadline falls a week
 before another's, so for a few weeks they aren't comparable day for day. That's the next thing I'd
 fix, by aligning curves on the deadline as well as the start date.
 
