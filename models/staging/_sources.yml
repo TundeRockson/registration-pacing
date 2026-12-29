@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: events
-    description: Exports from the council's event registration system (synthetic).
+    description: Exports from Company A's event registration system (synthetic).
     meta:
       external_location: "data/raw/{name}.parquet"
     tables:

@@ -10,8 +10,10 @@ final count with a range, backtested on past editions so you know how far to tru
 
 The data is synthetic. It describes three yearly events run by Company A, a placeholder
 professional association, from 2018 to 2027. A seeded script creates the registrations, so anyone
-can rebuild every number here. This is a rebuild of the kind of work I do for a living, written from
-scratch for this repo.
+can rebuild every number here.
+
+This project is based on work I've done on the job, anonymized and rebuilt from scratch for this repo.
+No employer code, data or names are included.
 
 ## At a glance
 
