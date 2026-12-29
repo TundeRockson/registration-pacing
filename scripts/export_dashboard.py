@@ -69,7 +69,7 @@ for s in rows("select * from main.event_pace_summary order by start_date"):
         "missing": rows("""
             select first_name || ' ' || last_name as name, organization, editions_attended, last_attended_year
             from main.returning_attendees_missing where event_id = ?
-            order by editions_attended desc, last_name, first_name limit 40""", eid),
+            order by editions_attended desc, last_name, first_name, attendee_id limit 40""", eid),
         "weekly": rows("""
             select weeks_out, is_current_week, is_future, paid_to_date, new_paid_in_week, target_to_date,
                    pace_vs_target, typical_share_of_final, last_edition_paid, change_vs_last_edition,
