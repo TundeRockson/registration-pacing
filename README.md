@@ -41,6 +41,9 @@ flowchart LR
   daily --> proj[event_pace_projection]
   proj --> summary[event_pace_summary]
   proj --> acc[pacing_backtest_accuracy]
+  summary --> weekly[event_pace_weekly]
+  daily --> rev[event_revenue_vs_budget]
+  stg --> mix[attendee_mix_vs_last_edition]
   stg --> tickets[event_pace_by_ticket_type]
   stg --> missing[returning_attendees_missing]
 ```
@@ -62,8 +65,17 @@ the projection and range, and a status of On pace, Close or Behind.
 
 **pacing_backtest_accuracy** scores the projection on every past edition at every week out.
 
-**event_pace_by_ticket_type** and **returning_attendees_missing** feed the breakdown table and the
-list of last year's attendees who haven't registered yet.
+**event_pace_weekly** is the week-by-week view the dashboard's main chart reads: paid so far, the target
+for each week (final target times the share recent editions had typically reached by then), last
+edition, and the projected range for the weeks still ahead.
+
+**attendee_mix_vs_last_edition** splits this edition and last at the same day out by region and by
+whether the person, or only their organization, has come before. It shows where a gap comes from:
+the Leadership Summit's shortfall this year is almost all returning attendees who haven't come back.
+
+**event_revenue_vs_budget**, **event_pace_by_ticket_type** and **returning_attendees_missing** cover
+revenue against budget, the ticket mix, and the named list of last year's attendees who haven't
+registered yet.
 
 ## How accurate it is
 

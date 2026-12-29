@@ -15,7 +15,8 @@ model_fields as (
         -- strings
         first_name,
         last_name,
-        organization
+        organization,
+        region
 
     from source
 

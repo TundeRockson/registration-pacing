@@ -82,7 +82,24 @@ LAST = ["Abara", "Brooks", "Castillo", "Dang", "Eriksen", "Fofana", "Gupta", "Ha
         "Kim", "Lopez", "Mensah", "Novak", "Okafor", "Patel", "Reyes", "Sato", "Tran", "Usman", "Wu"]
 WORDS = ["Harbor", "Summit", "Keystone", "Bluewater", "Granite", "Northline", "Cedar", "Ironwood",
          "Lakeside", "Redfield", "Silverton", "Westbrook", "Crescent", "Pinecrest", "Riverbend", "Oakmont"]
-ORGS = [f"{a} {b} {c}" for a in WORDS for b in WORDS[:6] if a != b for c in ["Group", "Partners", "Institute"]]
+ORGS = [f"{a} {b} {c}" for a in WORDS for b in WORDS if a != b
+        for c in ["Group", "Partners", "Institute", "Labs", "Works", "Advisory", "Collective", "Associates"]]
+REGIONS = ["Americas", "Europe", "Asia Pacific", "Middle East and Africa"]
+# each organization sits in one region; a separate generator keeps the main draws unchanged
+_region_rng = np.random.default_rng(SEED + 7)
+ORG_REGION = {org: REGIONS[_region_rng.choice(4, p=[0.5, 0.22, 0.18, 0.1])] for org in ORGS}
+# about a quarter of first-time attendees come from an organization that has never attended
+_fresh_orgs = list(ORGS)
+_region_rng.shuffle(_fresh_orgs)
+_seen_orgs = []
+
+
+def pick_org(index):
+    if not _seen_orgs or (_fresh_orgs and _region_rng.random() < 0.25):
+        org = _fresh_orgs.pop()
+        _seen_orgs.append(org)
+        return org
+    return _seen_orgs[index % len(_seen_orgs)]
 
 
 def main():
@@ -93,8 +110,9 @@ def main():
 
     def new_attendee():
         aid = f"P{len(attendees) + 1:06d}"
+        org = pick_org(int(rng.integers(0, len(ORGS))))
         attendees.append(dict(attendee_id=aid, first_name=rng.choice(FIRST), last_name=rng.choice(LAST),
-                              organization=ORGS[int(rng.integers(0, len(ORGS)))]))
+                              organization=org, region=ORG_REGION[org]))
         return aid
 
     for e in sorted(events, key=lambda x: x["start_date"]):
@@ -149,6 +167,7 @@ def main():
         past[e["series"]] = this_edition
 
     events_df = pd.DataFrame(events).drop(columns=["expected"])
+    events_df["revenue_budget"] = (events_df.attendance_target * events_df.ticket_price * 0.93).round(-3)
     regs_df = pd.DataFrame(regs)
     events_df.to_parquet(OUT / "events.parquet", index=False)
     regs_df.to_parquet(OUT / "registrations.parquet", index=False)

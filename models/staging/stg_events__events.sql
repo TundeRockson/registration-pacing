@@ -19,6 +19,7 @@ model_fields as (
         -- numerics
         attendance_target,
         ticket_price::decimal(10, 2) as ticket_price,
+        revenue_budget::decimal(12, 2) as revenue_budget,
         extract(year from start_date::date)::int as edition_year,
 
         -- booleans

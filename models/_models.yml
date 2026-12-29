@@ -61,3 +61,18 @@ models:
     tests:
       - unique_combination:
           arguments: {columns: ['event_id', 'ticket_type']}
+  - name: event_pace_weekly
+    description: Week by week view of each event on sale, with the target for each week and the projected range ahead.
+    tests:
+      - unique_combination:
+          arguments: {columns: ['event_id', 'weeks_out']}
+  - name: event_revenue_vs_budget
+    description: Net revenue against budget for every edition.
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+  - name: attendee_mix_vs_last_edition
+    description: Paid registrants this edition and last at the same day out, by region and returning status.
+    tests:
+      - unique_combination:
+          arguments: {columns: ['event_id', 'region', 'returning_status']}
