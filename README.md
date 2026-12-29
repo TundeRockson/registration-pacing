@@ -4,9 +4,9 @@ Is the conference on pace? This dbt project answers that the way an events team 
 paid registrations against last year at the same number of days out, against target, and a projected
 final count with a range, backtested on past editions so you know how far to trust it.
 
-**[Open the live dashboard](https://tunderockson.github.io/registration-pacing-dbt/)**
+**[Open the live dashboard](https://tunderockson.github.io/registration-pacing/)**
 
-[![Registration pace dashboard](docs/dashboard.png)](https://tunderockson.github.io/registration-pacing-dbt/)
+[![Registration pace dashboard](docs/dashboard.png)](https://tunderockson.github.io/registration-pacing/)
 
 The data is synthetic. It describes three yearly events run by Company A, a placeholder
 professional association, from 2018 to 2027. A seeded script creates the registrations, so anyone
@@ -140,8 +140,8 @@ http://localhost:8000.
 ## About
 
 Built by Tunde Rockson. I'm an analytics engineer working in dbt, SQL and PostgreSQL.
-Also see [membership-retention-dbt](https://github.com/TundeRockson/membership-retention-dbt) and
-[crm-migration-merge-dbt](https://github.com/TundeRockson/crm-migration-merge-dbt).
+Also see [membership-retention](https://github.com/TundeRockson/membership-retention) and
+[crm-migration-merge](https://github.com/TundeRockson/crm-migration-merge).
 [LinkedIn](https://www.linkedin.com/in/akintunderockson/) · [GitHub](https://github.com/TundeRockson)
 
 © 2026 Akintunde Rockson. All rights reserved. You're welcome to read and run this code; please ask before reusing it.
