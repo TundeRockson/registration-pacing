@@ -4,40 +4,21 @@ Is the conference on pace? This dbt project answers that the way an events team 
 paid registrations against last year at the same number of days out, against target, and a projected
 final count with a range, backtested on past editions so you know how far to trust it.
 
-**[Open the live dashboard](https://tunderockson.github.io/registration-pacing/)**
+[Live dashboard](https://tunderockson.github.io/registration-pacing/)
 
 [![Registration pace dashboard](docs/dashboard.png)](https://tunderockson.github.io/registration-pacing/)
 
-The data is synthetic. It describes three yearly events run by Company A, a placeholder
-professional association, from 2018 to 2027. A seeded script creates the registrations, so anyone
-can rebuild every number here.
+The data is synthetic: three yearly events run by Company A, a made-up professional association, from
+2018 to 2027, with 27,500 registrations from 14,000 people at 1,900 organizations. A seeded script writes
+it, so anyone can rebuild every number here. 25 dbt tests run on each build, including a reconciliation
+and a check that no projection looks ahead, and CI fails if the dashboard data is stale.
 
-This project is based on work I've done on the job, anonymized and rebuilt from scratch for this repo.
-No employer code, data or names are included.
+The projection is in `models/marts/event_pace_projection.sql` and its scoring in
+`models/marts/pacing_backtest_accuracy.sql`.
 
-## At a glance
-
-| | |
-|---|---|
-| **Question** | Is each event on pace for its target, and how far can the projection be trusted? |
-| **Output** | Daily and weekly pacing marts, a projected final count with a range, and a live dashboard |
-| **Method** | Pacing curves from recent comparable editions, compared at the same days out, backtested on every past edition |
-| **Scale** | 3 event series from 2018 to 2027, 27,500 registrations from 14,000 people at 1,900 organizations |
-| **Checks** | 25 dbt tests, including a reconciliation and a no-lookahead check, plus CI that rebuilds everything and fails if the dashboard data is stale |
-
-**Tools used**
-
-| Area | Tools |
-|---|---|
-| Transformation | dbt Core with the dbt-duckdb adapter, DuckDB |
-| SQL | window functions, date spines, running totals, medians and quantiles, as-of joins for point-in-time comparisons |
-| dbt features | Jinja, a custom generic test, singular tests, documented sources and models |
-| Python | numpy, pandas and pyarrow for the synthetic data; DuckDB for the dashboard export |
-| Dashboard | HTML, CSS and JavaScript with Vega-Lite charts, light and dark themes, served by GitHub Pages |
-| Engineering | Git, GitHub Actions CI, Mermaid diagrams |
-
-**Where to look first:** `models/marts/event_pace_projection.sql` for the projection,
-`models/marts/pacing_backtest_accuracy.sql` for how it's scored, and `docs/index.html` for the dashboard.
+It's dbt Core on DuckDB, with date spines, running totals, medians and quantiles, and as-of joins doing
+most of the work in SQL. Python (numpy, pandas, pyarrow) writes the synthetic data, and the dashboard is
+HTML and JavaScript with Vega-Lite charts on GitHub Pages, rebuilt by GitHub Actions.
 
 ## Why pacing is hard
 
@@ -47,7 +28,7 @@ the early-bird deadline moves. So "we're 8% ahead of last year" sixteen weeks ou
 or just an early one. The project handles that by asking a better question: what share of their final
 count did recent editions have by this point, and what final count does that imply now?
 
-It also deals with the details that quietly break pacing numbers:
+It also handles the details that throw pacing numbers off:
 
 * a registration counts as paid on the day it was paid, not the day it was made
 * a cancellation after payment takes the registrant back out, on the day it happened
@@ -96,8 +77,8 @@ for each week (final target times the share recent editions had typically reache
 edition, and the projected range for the weeks still ahead.
 
 **attendee_mix_vs_last_edition** splits this edition and last at the same day out by region and by
-whether the person, or only their organization, has come before. It shows where a gap comes from:
-the Leadership Summit's shortfall this year comes from fewer first-time organizations, not from regulars staying away.
+whether the person, or only their organization, has come before. That's where a gap shows up:
+this year the Leadership Summit's shortfall comes mostly from fewer first-time organizations.
 
 **event_revenue_vs_budget**, **event_pace_by_ticket_type** and **returning_attendees_missing** cover
 revenue against budget, the ticket mix, and the named list of last year's attendees who haven't

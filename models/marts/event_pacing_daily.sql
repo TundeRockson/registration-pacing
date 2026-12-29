@@ -1,5 +1,4 @@
--- Running paid registrants and revenue for every event, every day it was on sale.
--- Completed events also carry their final count, so each day can be read as a share of the final.
+-- Running paid count and revenue per event per day on sale, plus the final count for finished events.
 -- Grain: one row per event per day.
 
 with

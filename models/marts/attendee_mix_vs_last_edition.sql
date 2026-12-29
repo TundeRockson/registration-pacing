@@ -1,6 +1,4 @@
--- Paid registrants for each event on sale and its last edition at the same day out,
--- by region and by whether the person or their organization has come before.
--- Shows where this year's gap to last year comes from.
+-- This edition vs last at the same day out, by region and returning status.
 -- Grain: one row per event on sale, edition, region and returning status.
 
 with

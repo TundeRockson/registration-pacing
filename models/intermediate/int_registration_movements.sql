@@ -1,6 +1,4 @@
--- Each registration's effect on the paid count and revenue, on the day it happened.
--- A payment adds one paid registrant; a cancellation after payment takes one away and refunds it.
--- A cancellation before payment never counted, so it moves nothing.
+-- Payment = +1 paid, cancellation after payment = -1 and a refund, cancellation before payment = 0.
 -- Grain: one row per registration per movement.
 
 with

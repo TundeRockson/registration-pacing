@@ -11,9 +11,6 @@
 <meta property="og:url" content="https://tunderockson.github.io/registration-pacing/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0/build/vega.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0/build/vega-lite.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0/build/vega-embed.min.js"></script>
@@ -57,7 +54,7 @@
   --chip: #1b1f24;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--text); font: 13px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; background: var(--page); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
 .dash { max-width: 1320px; margin: 0 auto; padding: 18px 16px 40px; }
 .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px; margin-bottom: 10px; }
 .dash-head h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.2px; }
@@ -287,7 +284,7 @@ const shortDate = d => new Date(d + "T00:00").toLocaleDateString("en-US", { mont
 
 function vlConfig() {
   return {
-    background: null, font: "Inter, system-ui, sans-serif", view: { stroke: null },
+    background: null, font: "system-ui, sans-serif", view: { stroke: null },
     axis: { labelColor: css("--muted"), titleColor: css("--muted"), labelFontSize: 11, titleFontSize: 11, titleFontWeight: 400,
             domainColor: css("--line"), tickColor: css("--line"), gridColor: css("--line") }
   };

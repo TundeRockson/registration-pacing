@@ -1,5 +1,4 @@
--- People who paid for the last edition of a series but haven't registered for the one on sale now.
--- The list the events team works through to close the gap.
+-- Paid for the last edition, not registered for the current one.
 -- Grain: one row per event on sale and missing attendee.
 
 with

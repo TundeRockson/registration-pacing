@@ -1,9 +1,6 @@
--- Projects each event's final paid count from where it stands at a given point before the doors open.
--- The pacing curve: what share of their final count recent comparable editions of the same series
--- had reached by the same day out. Projected final = paid so far / median share,
--- with a range from the slowest and fastest of those editions.
--- Only editions that finished before the event started are used, so past rows are honest backtests.
--- Grain: one row per event per weekly snapshot (plus today, for events still on sale).
+-- projected final = paid so far / median share of final that recent editions had at the same day out
+-- range from the slowest and fastest of those editions; only editions finished before this one went on sale
+-- Grain: one row per event per weekly snapshot, plus today for events on sale.
 
 with
 

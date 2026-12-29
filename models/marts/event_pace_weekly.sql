@@ -1,6 +1,4 @@
--- Week by week view of each event on sale: paid so far, the target for that week, last edition,
--- and the projected range for the weeks still ahead.
--- Target for a week = final target x the median share recent editions had reached by then.
+-- weekly target = final target x median share recent editions had by that week
 -- Grain: one row per event on sale per week out.
 
 with
