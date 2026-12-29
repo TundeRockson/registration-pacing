@@ -13,6 +13,30 @@ professional association, from 2018 to 2027. A seeded script creates the registr
 can rebuild every number here. This is a rebuild of the kind of work I do for a living, written from
 scratch for this repo.
 
+## At a glance
+
+| | |
+|---|---|
+| **Question** | Is each event on pace for its target, and how far can the projection be trusted? |
+| **Output** | Daily and weekly pacing marts, a projected final count with a range, and a live dashboard |
+| **Method** | Pacing curves from recent comparable editions, compared at the same days out, backtested on every past edition |
+| **Scale** | 3 event series from 2018 to 2027, 27,500 registrations from 14,000 people at 1,900 organizations |
+| **Checks** | 25 dbt tests, including a reconciliation and a no-lookahead check, plus CI that rebuilds everything and fails if the dashboard data is stale |
+
+**Tools used**
+
+| Area | Tools |
+|---|---|
+| Transformation | dbt Core with the dbt-duckdb adapter, DuckDB |
+| SQL | window functions, date spines, running totals, medians and quantiles, as-of joins for point-in-time comparisons |
+| dbt features | Jinja, a custom generic test, singular tests, documented sources and models |
+| Python | numpy, pandas and pyarrow for the synthetic data; DuckDB for the dashboard export |
+| Dashboard | HTML, CSS and JavaScript with Vega-Lite charts, light and dark themes, served by GitHub Pages |
+| Engineering | Git, GitHub Actions CI, Mermaid diagrams |
+
+**Where to look first:** `models/marts/event_pace_projection.sql` for the projection,
+`models/marts/pacing_backtest_accuracy.sql` for how it's scored, and `docs/index.html` for the dashboard.
+
 ## Why pacing is hard
 
 Registrations don't arrive evenly. There's a steady trickle after sales open, a jump before the
