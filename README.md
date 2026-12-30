@@ -4,9 +4,9 @@ Is the conference on pace? This dbt project answers that the way an events team 
 paid registrations against last year at the same number of days out, against target, and a projected
 final count with a range, backtested on past editions so you know how far to trust it.
 
-[Live dashboard](https://tunderockson.github.io/registration-pacing/)
+[Live dashboard](https://tunderockson.com/registration-pacing/)
 
-[![Registration pace dashboard](docs/dashboard.png)](https://tunderockson.github.io/registration-pacing/)
+[![Registration pace dashboard](docs/dashboard.png)](https://tunderockson.com/registration-pacing/)
 
 The data is synthetic: three yearly events run by Company A, a made-up professional association, from
 2018 to 2027, with 27,500 registrations from 14,000 people at 1,900 organizations. A seeded script writes
