@@ -74,7 +74,7 @@ body { margin: 0; background: var(--page); color: var(--text); font: 13px/1.45 s
 .chart { width: 100%; }
 /* banner, after the ticket tile in the original */
 .tkt { container-type: inline-size; }
-.tkt-body { display: flex; align-items: stretch; border-radius: 8px; overflow: hidden; color: #fff; background: linear-gradient(115deg, #d44c00 0%, #b8652a 32%, #4f9a8b 68%, #1f8f80 100%); }
+.tkt-body { display: flex; align-items: stretch; border-radius: 8px; overflow: hidden; color: #fff; background: #1d4f49; }
 .tkt-event { display: flex; flex-direction: column; justify-content: center; padding: 20px 28px; flex: 0 1 320px; min-width: 0; }
 .tkt-event-name { font-size: 24px; font-weight: 700; line-height: 1.15; margin-top: 6px; }
 .tkt-hero { display: flex; align-items: center; gap: 20px; padding: 20px 32px; flex: 0 0 auto; }
@@ -134,7 +134,7 @@ footer a { color: inherit; }
 <div class="dash">
   <div class="dash-head">
     <div>
-      <h1>Registration Pace Dashboard</h1>
+      <h1>Registration pace dashboard</h1>
       <p>Registration and revenue pace for Company A's events (placeholder names, synthetic data), compared against targets and the last edition by weeks out.</p>
     </div>
     <div class="updated" id="updated"></div>
@@ -183,26 +183,26 @@ footer a { color: inherit; }
 
 
     <section class="kpis" aria-label="Headline numbers">
-      <div class="tile kpi"><div class="label">Paid vs. Last Edition</div><div class="value" id="k-ly"></div><div class="note" id="k-ly-note"></div></div>
-      <div class="tile kpi"><div class="label">Projected Final</div><div class="value" id="k-proj"></div><div class="note" id="k-proj-note"></div><div id="k-status"></div></div>
-      <div class="tile kpi"><div class="label">Paid in the Last 7 Days</div><div class="value" id="k-7"></div><div class="note">new payments, before cancellations</div></div>
-      <div class="tile kpi"><div class="label">Revenue vs. Last Edition</div><div class="value" id="k-rev"></div><div class="note" id="k-rev-note"></div></div>
+      <div class="tile kpi"><div class="label">Paid vs. last edition</div><div class="value" id="k-ly"></div><div class="note" id="k-ly-note"></div></div>
+      <div class="tile kpi"><div class="label">Projected final</div><div class="value" id="k-proj"></div><div class="note" id="k-proj-note"></div><div id="k-status"></div></div>
+      <div class="tile kpi"><div class="label">Paid in the last 7 days</div><div class="value" id="k-7"></div><div class="note">new payments, before cancellations</div></div>
+      <div class="tile kpi"><div class="label">Revenue vs. last edition</div><div class="value" id="k-rev"></div><div class="note" id="k-rev-note"></div></div>
     </section>
 
     <section class="tile full">
-      <h2>Event Weeks Out</h2>
+      <h2>Paid registrants by weeks out</h2>
       <div class="legend">
         <span style="color:var(--teal)">&#9632;</span> Paid registrants &nbsp;&nbsp;
         <span style="color:var(--orange)">&#9632;</span> Current week &nbsp;&nbsp;
         <span style="color:var(--teal)">&#9633;</span> Projected &nbsp;&nbsp;
         <span style="color:var(--gray)">&#9476;&#9476;</span> Target &nbsp;&nbsp;
-        <span class="tip" title="SOLID TEAL BARS: Paid registrants as of each completed week.&#10;&#10;SOLID ORANGE BAR: Paid registrants as of today.&#10;&#10;FADED TEAL BARS WITH DASHED OUTLINE: Projected paid registrants for each remaining week. The outline is the high end of the range and the darker fill runs from the low end to the high end. The range comes from how the slowest and fastest of the last five comparable editions had filled by the same point.&#10;&#10;GRAY DASHED LINE: Target. The final target times the share of their final count that recent editions had typically reached by each week.&#10;&#10;READING THE NUMBERS: Bold teal numbers are registrant counts, the bold orange number is this week's count, and gray numbers are targets. Hover over any bar for new registrations that week, the target and pace.">&#9432; Full legend</span>
+        <span class="tip" title="Solid teal bars: Paid registrants as of each completed week.&#10;&#10;Solid orange bar: Paid registrants as of today.&#10;&#10;Faded teal bars with a dashed outline: Projected paid registrants for each remaining week. The outline is the high end of the range and the darker fill runs from the low end to the high end. The range comes from how the slowest and fastest of the last five comparable editions had filled by the same point.&#10;&#10;Gray dashed line: Target. The final target times the share of their final count that recent editions had typically reached by each week.&#10;&#10;Reading the numbers: Bold teal numbers are registrant counts, the bold orange number is this week's count, and gray numbers are targets. Hover over any bar for new registrations that week, the target and pace.">&#9432; Full legend</span>
       </div>
       <div id="c-weeks" class="chart"></div>
     </section>
 
     <section class="tile">
-      <h2>Paid Registrants vs. Last Year</h2>
+      <h2>Paid registrants vs. last year</h2>
       <div id="c-lastyear" class="chart"></div>
       <div class="legend">
         <span style="color:var(--teal)">&#9632;</span> Ahead of last year &nbsp;&nbsp;
@@ -212,53 +212,53 @@ footer a { color: inherit; }
     </section>
 
     <section class="tile">
-      <h2>Pace by Ticket Type</h2>
+      <h2>Pace by ticket type</h2>
       <p class="subtitle">Paid registrants against the last edition at the same day out</p>
       <div class="tbl-wrap"><table id="t-tickets"></table></div>
     </section>
 
     <section class="tile">
-      <h2>Who Is Missing</h2>
+      <h2>Who is missing</h2>
       <p class="subtitle" id="missing-sub"></p>
       <div class="tbl-wrap"><table id="t-missing"></table></div>
     </section>
 
     <section class="tile">
-      <h2>Not Yet Registered</h2>
+      <h2>Not yet registered</h2>
       <p class="subtitle" id="notyet-sub"></p>
       <div class="tbl-wrap scroll"><table id="t-notyet"></table></div>
     </section>
 
     <section class="tile full">
-      <h2>Daily Paid Registrations: 7-Day Trend</h2>
+      <h2>Daily paid registrations, 7-day trend</h2>
       <div id="c-daily" class="chart"></div>
       <div class="legend">
         <span style="color:var(--teal)">&#9632;</span> Daily paid registrations &nbsp;&nbsp;
         <span style="color:var(--teal)">&#9473;&#9473;</span> 7-day average &nbsp;&nbsp;
         <span style="color:var(--gray)">&#9476;&#9476;</span> Overall daily average &nbsp;&nbsp;
-        <span class="tip" title="TEAL BARS: Paid registrations received each day, including days with none.&#10;&#10;TEAL DASHED LINE: The average over the most recent seven days. It smooths out single-day spikes to show whether registrations are speeding up or slowing down.&#10;&#10;GRAY DASHED LINE: The average daily paid registrations across the whole sale period so far.">&#9432; Full legend</span>
+        <span class="tip" title="Teal bars: Paid registrations received each day, including days with none.&#10;&#10;Teal dashed line: The average over the most recent seven days. It smooths out single-day spikes to show whether registrations are speeding up or slowing down.&#10;&#10;Gray dashed line: The average daily paid registrations across the whole sale period so far.">&#9432; Full legend</span>
       </div>
     </section>
 
     <section class="tile full">
-      <h2>Revenue vs. Budget</h2>
+      <h2>Revenue vs. budget</h2>
       <div class="tbl-wrap"><table id="t-revenue"></table></div>
     </section>
 
 
     <section class="tile">
-      <h2>Pace Breakdown</h2>
+      <h2>Pace breakdown</h2>
       <div class="tbl-wrap" style="max-height:330px;overflow:auto"><table id="t-pace"></table></div>
     </section>
 
     <section class="tile">
-      <h2>How Far Off the Projection Has Been</h2>
+      <h2>How far off the projection has been</h2>
       <p class="subtitle">Median error of the projected final count on past editions, by weeks out. The bump around 9 to 11 weeks out is the early-bird deadline, which moves from year to year.</p>
       <div id="c-accuracy" class="chart"></div>
     </section>
 
     <section class="tile full">
-      <h2>Paid Attendees by Event and Year</h2>
+      <h2>Paid attendees by event and year</h2>
       <p class="subtitle">Current year figures are to date</p>
       <div class="tbl-wrap"><table id="t-attendance"></table></div>
     </section>
@@ -335,7 +335,7 @@ function kpis(ev, year) {
 
 function tickets(ev, year) {
   const cap = t => t[0].toUpperCase() + t.slice(1);
-  let html = `<thead><tr><th>Ticket Type</th><th class="r">${year - 1}</th><th class="r">${year}</th><th class="r">Difference</th><th class="r">Share</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th>Ticket type</th><th class="r">${year - 1}</th><th class="r">${year}</th><th class="r">Difference</th><th class="r">Share</th></tr></thead><tbody>`;
   ev.tickets.forEach(t => {
     const d = t.change_vs_last_edition;
     html += `<tr><td>${esc(cap(t.ticket_type))}</td><td class="r">${n0.format(t.last_edition_paid)}</td><td class="r">${n0.format(t.paid_registrants)}</td>
@@ -378,22 +378,22 @@ function weeksOut(ev) {
   const y = (field) => ({ field, type: "quantitative", axis: null, scale: { domain: [0, yMax] } });
   embed("#c-weeks", {
     width: "container", height: 330, data: { values: rows },
-    encoding: { x: { field: "week", type: "ordinal", sort: null, axis: { title: "Weeks Out", labelAngle: 0, labelOverlap: true, ticks: false, domain: false } } },
+    encoding: { x: { field: "week", type: "ordinal", sort: null, axis: { title: "Weeks out", labelAngle: 0, labelOverlap: true, ticks: false, domain: false } } },
     layer: [
       { transform: [{ filter: "!datum.is_future" }], mark: { type: "bar", cornerRadiusTopLeft: 2, cornerRadiusTopRight: 2 },
         encoding: {
           y: y("paid_to_date"),
           color: { field: "kind", type: "nominal", scale: { domain: ["past", "current"], range: [teal, orange] }, legend: null },
-          tooltip: [{ field: "weeks_out", title: "Weeks Out" }, { field: "new_paid_in_week", title: "New Paid Registrations", format: "," },
-                    { field: "paid_to_date", title: "Cumulative Paid Attendees", format: "," }, { field: "target_to_date", title: "Target", format: "," },
+          tooltip: [{ field: "weeks_out", title: "Weeks out" }, { field: "new_paid_in_week", title: "New paid registrations", format: "," },
+                    { field: "paid_to_date", title: "Paid attendees to date", format: "," }, { field: "target_to_date", title: "Target", format: "," },
                     { field: "pace_label", title: "Pace" }]
         } },
       { transform: [{ filter: "datum.is_future" }], mark: { type: "bar", color: teal, fillOpacity: 0.12, stroke: teal, strokeDash: [4, 3], strokeWidth: 1.5 },
         encoding: { y: y("projected_high"),
-                    tooltip: [{ field: "weeks_out", title: "Weeks Out" }, { field: "range_label", title: "Projected Range" }, { field: "target_to_date", title: "Target", format: "," }] } },
+                    tooltip: [{ field: "weeks_out", title: "Weeks out" }, { field: "range_label", title: "Projected range" }, { field: "target_to_date", title: "Target", format: "," }] } },
       { transform: [{ filter: "datum.is_future" }], mark: { type: "bar", color: teal, fillOpacity: 0.22, strokeOpacity: 0 },
         encoding: { y: y("projected_low"), y2: { field: "projected_high" },
-                    tooltip: [{ field: "weeks_out", title: "Weeks Out" }, { field: "range_label", title: "Projected Range" }, { field: "target_to_date", title: "Target", format: "," }] } },
+                    tooltip: [{ field: "weeks_out", title: "Weeks out" }, { field: "range_label", title: "Projected range" }, { field: "target_to_date", title: "Target", format: "," }] } },
       { mark: { type: "line", interpolate: "step", color: gray, strokeDash: [8, 8], strokeWidth: 2 },
         encoding: { y: y("target_to_date") } },
       { transform: [{ filter: `(datum.is_future || (datum.gap < 0 && datum.paid_to_date >= ${0.07 * maxTarget})) && datum.target_to_date >= ${0.025 * maxTarget}` }],
@@ -427,13 +427,13 @@ function lastYear(ev) {
                  sentence: `${n0.format(Math.abs(w.change_vs_last_edition))} ${w.change_vs_last_edition >= 0 ? "more" : "fewer"} paid registrants than the last edition` }));
   embed("#c-lastyear", {
     width: "container", height: 260, data: { values: rows },
-    encoding: { x: { field: "week", type: "ordinal", sort: null, axis: { title: "Weeks Out", labelAngle: 0, ticks: false } } },
+    encoding: { x: { field: "week", type: "ordinal", sort: null, axis: { title: "Weeks out", labelAngle: 0, ticks: false } } },
     layer: [
       { mark: { type: "bar", cornerRadius: 2 },
         encoding: { y: { field: "change_vs_last_edition", type: "quantitative", scale: { domainMin: Math.min(0, ...rows.map(r => r.change_vs_last_edition)) * 1.35, nice: true },
                          axis: { title: "Ahead (+) or behind (\u2212) last year", grid: true, tickCount: 5 } },
                     color: { field: "color", type: "nominal", scale: { domain: ["ahead", "behind", "orange"], range: [css("--teal"), css("--gray"), css("--orange")] }, legend: null },
-                    tooltip: [{ field: "weeks_out", title: "Weeks Out" }, { field: "sentence", title: "Difference in Attendees" }] } },
+                    tooltip: [{ field: "weeks_out", title: "Weeks out" }, { field: "sentence", title: "Difference in attendees" }] } },
       { mark: { type: "rule", color: css("--muted") }, encoding: { y: { datum: 0 } } },
       { transform: [{ filter: "datum.change_vs_last_edition >= 0" }], mark: { type: "text", fontSize: 10, baseline: "line-bottom", dy: -3, color: css("--muted") },
         encoding: { y: { field: "change_vs_last_edition", type: "quantitative" }, text: { field: "label" } } },
@@ -451,7 +451,7 @@ function daily(ev) {
     layer: [
       { mark: { type: "bar", color: css("--teal"), opacity: 0.3 },
         encoding: { y: { field: "new_paid", type: "quantitative", axis: { title: "Paid registrations per day", grid: true } },
-                    tooltip: [{ field: "date", type: "temporal", title: "Date Registered", format: "%b %-d, %Y" },
+                    tooltip: [{ field: "date", type: "temporal", title: "Date registered", format: "%b %-d, %Y" },
                               { field: "new_paid", title: "Paid registrations per day" },
                               { field: "overall", title: "Overall daily average", format: ".1f" },
                               { field: "avg7", title: "7-day average", format: ".1f" }] } },
@@ -488,7 +488,7 @@ function missing(ev, year) {
 
 function revenue(data) {
   const maxGap = Math.max(...data.revenue.map(r => Math.abs(r.gap_to_budget || 0)), 1);
-  let html = `<thead><tr><th>Event Name</th><th class="c">Revenue</th><th class="c">Budget</th><th class="c">Gap</th><th class="c">% of Budget</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th>Event</th><th class="c">Revenue</th><th class="c">Budget</th><th class="c">Gap</th><th class="c">% of Budget</th></tr></thead><tbody>`;
   data.revenue.forEach(r => {
     const g = r.gap_to_budget;
     const gap = r.is_in_progress ? "Not final"
@@ -536,9 +536,9 @@ function accuracy(ev) {
     layer: [
       { data: { values: rows },
         mark: { type: "line", color: css("--text"), strokeWidth: 2, point: { filled: true, size: 26, color: css("--text") } },
-        encoding: { x: { field: "weeks_out", type: "quantitative", scale: { domain: [24, 0] }, axis: { title: "Weeks Out", values: [24, 20, 16, 12, 8, 4, 0], grid: false } },
+        encoding: { x: { field: "weeks_out", type: "quantitative", scale: { domain: [24, 0] }, axis: { title: "Weeks out", values: [24, 20, 16, 12, 8, 4, 0], grid: false } },
                     y: { field: "error", type: "quantitative", axis: { title: "Median error", format: ".0%", grid: true, tickCount: 4 } },
-                    tooltip: [{ field: "weeks_out", title: "Weeks Out" }, { field: "error", title: "Median error", format: ".1%" },
+                    tooltip: [{ field: "weeks_out", title: "Weeks out" }, { field: "error", title: "Median error", format: ".1%" },
                               { field: "within", title: "Final inside range", format: ".0%" }, { field: "editions_scored", title: "Editions scored" }] } },
       { data: { values: [{ w: ev.weeks_out, label: "This event now" }] },
         layer: [
